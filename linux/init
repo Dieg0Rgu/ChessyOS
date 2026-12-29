@@ -1,0 +1,66 @@
+#!/bin/sh
+# ChessyOS v1 — /init (PID 1)
+# Mounts core pseudo-filesystems, introduces Professor Linux on first boot,
+# locks the user's nickname immutably for the session/disk, and launches shell.
+
+mount -t proc proc /proc
+mount -t sysfs sysfs /sys
+mount -t devtmpfs devtmpfs /dev 2>/dev/null || true
+mkdir -p /dev/pts /dev/shm /tmp /run
+mount -t devpts devpts /dev/pts 2>/dev/null || true
+mount -t tmpfs tmpfs /tmp 2>/dev/null || true
+mount -t tmpfs tmpfs /run 2>/dev/null || true
+
+hostname chessyos
+
+clear
+cat /etc/issue
+
+NICK_FILE="/etc/chessyos-nickname"
+if [ ! -f "$NICK_FILE" ]; then
+  echo ""
+  echo "  [PROFESSOR LINUX]: ¡Hola! ¡Bienvenido al mundo de las distros Linux!"
+  echo "  Este sistema está impulsado por un kernel Linux compilado desde"
+  echo "  kernel.org ($(uname -r))."
+  echo ""
+  echo "  En este mundo existen grandes familias: Debian, Arch, Fedora,"
+  echo "  Ubuntu, Alpine, NixOS... ¡y ahora tu propio ChessyOS!"
+  echo ""
+  echo "  ¡CUIDADO! Tu nickname se bloqueará permanentemente en ChessyOS."
+  echo ""
+  NICK=""
+  while [ -z "$NICK" ]; do
+    printf "  ¿Cuál es tu nickname de entrenador Linux? > "
+    read -r NICK
+  done
+  echo "$NICK" > "$NICK_FILE"
+  chmod 444 "$NICK_FILE"
+  echo ""
+  echo "  [PROFESSOR LINUX]: ¡Excelente, $NICK! Tu nickname ha quedado fijado."
+  echo "  Escribe 'chessy-info' para ver tu tarjeta, o 'vi' para abrir el editor."
+  echo "  Nota: La interfaz gráfica completa ChessyOS Desktop v1 vive en:"
+  echo "        /usr/share/chessyos/app/index.html"
+  echo ""
+fi
+
+USER_NICK="$(cat "$NICK_FILE" 2>/dev/null || echo trainer)"
+export USER="$USER_NICK"
+export HOME="/root"
+export PS1="${USER_NICK}@chessyos:\w\$ "
+
+# Convenience helper script
+cat > /bin/chessy-info <<EOF
+#!/bin/sh
+cat /etc/issue
+echo "  Trainer (locked): \$(cat /etc/chessyos-nickname)"
+echo "  Kernel:           \$(uname -srm)"
+echo "  Uptime:           \$(cut -d' ' -f1 /proc/uptime)s"
+echo "  Assets:           /usr/share/chessyos/"
+EOF
+chmod +x /bin/chessyos-info
+
+# Ensure interactive job control when booted via rdinit=/init
+if command -v cttyhack >/dev/null 2>&1; then
+  exec setsid cttyhack /bin/sh -l
+fi
+exec /bin/sh -l

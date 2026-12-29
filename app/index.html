@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ChessyOS v1.0 — Blue Cheese Edition</title>
+  <link rel="icon" type="image/jpeg" href="../assets/chessyos-logo.jpg" />
+  <link rel="stylesheet" href="css/chessyos.css" />
+</head>
+<body>
+  <!-- Boot Splash Screen -->
+  <section id="boot-screen" class="screen active" aria-label="Inicio de ChessyOS">
+    <div class="boot-core">
+      <div class="boot-logo-wrap">
+        <img src="../assets/chessyos-logo.jpg" alt="Logo chip de queso azul de ChessyOS" class="boot-logo" />
+        <div class="boot-glow"></div>
+      </div>
+      <h1 class="boot-title">Chessy<span>OS</span></h1>
+      <p class="boot-sub">Blue Cheese Edition · v1.0 · kernel.org LTS</p>
+      <div class="boot-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div id="boot-progress" class="boot-bar-fill"></div>
+      </div>
+      <pre id="boot-log" class="boot-log"></pre>
+    </div>
+  </section>
+
+  <!-- Professor Linux Pokémon-style First-Boot Intro -->
+  <section id="professor-screen" class="screen" aria-label="Introducción con Professor Linux">
+    <div class="prof-stage">
+      <div class="prof-backdrop">
+        <div class="prof-sunburst"></div>
+        <div class="prof-platform"></div>
+        <img src="../assets/professor-linux.jpg" alt="Professor Linux" class="prof-sprite" id="prof-sprite" />
+        <div class="prof-chip-badge">
+          <img src="../assets/chessyos-logo.jpg" alt="ChessyOS" />
+          <span>CHESSYOS</span>
+        </div>
+      </div>
+
+      <div class="prof-dialogue-box" id="prof-dialogue-box">
+        <div class="prof-speaker-tag">
+          <span class="dot"></span>
+          <span>PROFESSOR LINUX</span>
+          <button type="button" id="prof-mute-btn" class="prof-mini-btn" title="Activar/Silenciar audio">🔊</button>
+        </div>
+
+        <p id="prof-text" class="prof-text"></p>
+
+        <!-- Nickname Lock Form (shown on nickname step) -->
+        <form id="prof-nick-form" class="prof-nick-form hidden" autocomplete="off">
+          <label for="prof-nick-input" class="sr-only">Elige tu nickname permanente</label>
+          <input
+            id="prof-nick-input"
+            type="text"
+            maxlength="18"
+            minlength="2"
+            placeholder="Ej: CheddarMaster"
+            required
+            spellcheck="false"
+          />
+          <button type="submit" class="prof-action-btn">Fijar</button>
+        </form>
+
+        <!-- Confirmation Step -->
+        <div id="prof-confirm-row" class="prof-confirm-row hidden">
+          <button type="button" id="prof-confirm-yes" class="prof-action-btn danger-glow">Sí, bloquear para siempre</button>
+          <button type="button" id="prof-confirm-no" class="prof-ghost-btn">Corregir antes</button>
+        </div>
+
+        <!-- Advance Indicator -->
+        <div class="prof-controls">
+          <span id="prof-hint" class="prof-hint">Clic o Enter para continuar</span>
+          <button type="button" id="prof-next-btn" class="prof-next-arrow" aria-label="Siguiente diálogo">▼</button>
+        </div>
+      </div>
+
+      <!-- Mini Distro Showcase Strip during intro -->
+      <div id="prof-distro-strip" class="prof-distro-strip hidden" aria-label="Distros Linux">
+        <span class="distro-pill">🐧 Debian</span>
+        <span class="distro-pill">▲ Arch</span>
+        <span class="distro-pill">🎩 Fedora</span>
+        <span class="distro-pill">🟠 Ubuntu</span>
+        <span class="distro-pill">❄ NixOS</span>
+        <span class="distro-pill">⛰ Alpine</span>
+        <span class="distro-pill active">🧀 ChessyOS</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main ChessyOS Desktop Environment -->
+  <main id="desktop-screen" class="screen" aria-label="Escritorio de ChessyOS">
+    <div id="wallpaper-layer" class="wallpaper-layer"></div>
+
+    <!-- Desktop Icons -->
+    <nav class="desktop-icons" aria-label="Aplicaciones del escritorio">
+      <button type="button" class="desktop-icon" data-open="terminal">
+        <span class="icon-glyph terminal-glyph">&gt;_</span>
+        <span class="icon-label">GitBash</span>
+      </button>
+      <button type="button" class="desktop-icon" data-open="vim">
+        <span class="icon-glyph vim-glyph">Vi</span>
+        <span class="icon-label">Vim Editor</span>
+      </button>
+      <button type="button" class="desktop-icon" data-open="antistress">
+        <span class="icon-glyph stress-glyph">🫧</span>
+        <span class="icon-label">CheeseStress</span>
+      </button>
+      <button type="button" class="desktop-icon" data-open="chessyware">
+        <span class="icon-glyph ware-glyph">⚡</span>
+        <span class="icon-label">ChessyWare</span>
+      </button>
+      <button type="button" class="desktop-icon" data-open="wallpapers">
+        <span class="icon-glyph wall-glyph">🖼</span>
+        <span class="icon-label">Wallpapers IA</span>
+      </button>
+      <button type="button" class="desktop-icon" data-open="trainer">
+        <span class="icon-glyph card-glyph">🪪</span>
+        <span class="icon-label">Mi Licencia</span>
+      </button>
+      <button type="button" class="desktop-icon" data-open="agents">
+        <span class="icon-glyph agents-glyph">🤖</span>
+        <span class="icon-label">Agentes IA</span>
+      </button>
+    </nav>
+
+    <!-- Windows Container -->
+    <div id="windows-layer" class="windows-layer"></div>
+
+    <!-- Start Menu Popup -->
+    <div id="start-menu" class="start-menu hidden" role="menu" aria-label="Menú Inicio">
+      <div class="start-header">
+        <img src="../assets/chessyos-logo.jpg" alt="ChessyOS" class="start-logo" />
+        <div>
+          <strong>ChessyOS v1.0</strong>
+          <small id="start-user-label">trainer (bloqueado 🔒)</small>
+        </div>
+      </div>
+      <div class="start-grid">
+        <button type="button" role="menuitem" data-open="terminal"><span>&gt;_</span> GitBash Terminal</button>
+        <button type="button" role="menuitem" data-open="vim"><span>Vi</span> Vim Editor</button>
+        <button type="button" role="menuitem" data-open="antistress"><span>🫧</span> CheeseStress</button>
+        <button type="button" role="menuitem" data-open="chessyware"><span>⚡</span> ChessyWare</button>
+        <button type="button" role="menuitem" data-open="wallpapers"><span>🖼</span> Wallpapers IA</button>
+        <button type="button" role="menuitem" data-open="trainer"><span>🪪</span> Licencia Trainer</button>
+        <button type="button" role="menuitem" data-open="agents"><span>🤖</span> Coordinación IA</button>
+      </div>
+      <div class="start-footer">
+        <span class="kernel-tag">Linux LTS · Blue Cheese</span>
+        <button type="button" id="replay-prof-btn" class="start-small-btn" title="Repasar el mundo Linux sin cambiar tu nickname">👨‍🔬 Repasar Distros</button>
+      </div>
+    </div>
+
+    <!-- Bottom Taskbar -->
+    <footer class="taskbar" aria-label="Barra de tareas">
+      <button type="button" id="start-btn" class="start-btn" aria-expanded="false" aria-controls="start-menu">
+        <img src="../assets/chessyos-logo.jpg" alt="" class="taskbar-logo" />
+        <span>ChessyOS</span>
+      </button>
+
+      <div id="taskbar-windows" class="taskbar-windows"></div>
+
+      <div class="taskbar-tray">
+        <button type="button" id="tray-nick" class="tray-nick" title="Tu nickname está bloqueado permanentemente">
+          🔒 <span id="tray-nick-text">trainer</span>
+        </button>
+        <button type="button" id="tray-audio" class="tray-btn" title="Silenciar/Activar sonido">🔊</button>
+        <time id="tray-clock" class="tray-clock">00:00</time>
+      </div>
+    </footer>
+  </main>
+
+  <script src="js/audio.js"></script>
+  <script src="js/vfs.js"></script>
+  <script src="js/vim.js"></script>
+  <script src="js/terminal.js"></script>
+  <script src="js/antistress.js"></script>
+  <script src="js/chessyware.js"></script>
+  <script src="js/professor.js"></script>
+  <script src="js/desktop.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
