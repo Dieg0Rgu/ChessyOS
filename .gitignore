@@ -1,0 +1,6 @@
+*.iso
+*.img
+*.bin
+*.o
+build/
+dist/
